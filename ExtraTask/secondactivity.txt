@@ -1,0 +1,30 @@
+package com.et.extratask;
+
+import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView name;
+    Button back;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        name = findViewById(R.id.name);
+        back = findViewById(R.id.back);
+
+        String student = getIntent().getStringExtra("student");
+
+        name.setText("Selected Student: " + student);
+
+        back.setOnClickListener(v -> {
+            finish();
+        });
+    }
+}
